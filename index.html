@@ -69,7 +69,19 @@ body.opened .section:nth-of-type(3){animation-delay:.25s}
 @media(max-width:600px){.envelope{height:235px}.envelope-names{font-size:18px}}
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="envelope-screen" id="envelopeScreen">
+  <div class="envelope-wrap">
+    <div class="envelope-kicker">A SPECIAL INVITATION</div>
+    <div class="envelope">
+      <div class="envelope-flap"></div><div class="envelope-seal">♥</div>
+      <div class="envelope-names">ခန့်ထက်အောင်<br><span style="color:#b58a43">နှင့်</span><br>အင်ကြင်းမေသူ</div>
+    </div>
+    <h1>မင်္ဂလာဖိတ်ကြားလွှာ</h1>
+    <p>You are warmly invited to celebrate with us</p>
+    <button class="open-envelope" id="openEnvelope">OPEN HERE</button>
+  </div>
+</div>
 <div class="site" id="top">
 <header class="top"><div class="monogram">ခ ♥ အ</div><div class="top-label">OUR WEDDING DAY</div><button class="music" id="musicBtn" aria-label="Music">♫</button></header>
 <div class="frame">
