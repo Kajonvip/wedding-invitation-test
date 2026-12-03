@@ -32,13 +32,48 @@ button{font:inherit}.site{position:relative;z-index:1;max-width:900px;margin:aut
 .modal{display:none;position:fixed;inset:0;background:#1e0b0bd9;z-index:10;place-items:center;padding:18px}.modal.open{display:grid}.modal-inner{max-width:540px;width:100%;background:var(--paper);border:2px solid var(--gold);padding:34px 24px;text-align:center;position:relative}.modal-inner h3{color:var(--wine);font-size:23px}.modal-inner p{font-size:14px;line-height:2.3}.x{position:absolute;right:10px;top:7px;border:0;background:none;font-size:26px;color:var(--wine);cursor:pointer}
 .float-top{position:fixed;right:15px;bottom:15px;border-radius:50%;width:43px;height:43px;border:1px solid var(--gold);background:var(--wine);color:#fff3d8;font-size:20px;z-index:5}
 @media(max-width:600px){.site{padding:10px 12px 0}.hero{padding:10px 8px 24px}.hero-photo{height:300px}.hero h1{font-size:25px}.countdown{gap:5px}.unit{padding:13px 2px 10px}.unit strong{font-size:28px}.unit small{font-size:10px}.details-grid{gap:7px}.detail-box{padding:13px 5px}.detail-box strong{font-size:14px}.gallery{gap:6px}.gallery img{height:112px;border-width:3px}.section{padding:27px 8px}.footer{margin-left:-12px;margin-right:-12px}.corner{font-size:30px}}
+
+/* Royal envelope intro + animated Myanmar kanote border */
+body.locked{overflow:hidden}
+.site{opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease,visibility 1s}
+body.opened .site{opacity:1;visibility:visible;transform:none}
+.envelope-screen{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at center,#fff9ec 0%,#f2e4c8 72%,#e6d1a7 100%);transition:opacity .9s ease,visibility .9s ease}
+.envelope-screen.dismiss{opacity:0;visibility:hidden;pointer-events:none}
+.envelope-wrap{width:min(88vw,430px);text-align:center}
+.envelope-kicker{font:italic 19px 'Cormorant Garamond';letter-spacing:3px;color:var(--gold);margin-bottom:20px}
+.envelope{height:270px;position:relative;background:linear-gradient(145deg,#fffaf0,#ead8b5);border:1px solid #b58a43;box-shadow:0 18px 40px #5636192e;overflow:hidden}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.5%,#d8bd82 50%,transparent 50.7%),linear-gradient(35deg,transparent 49.5%,#d8bd82 50%,transparent 50.7%);opacity:.9}
+.envelope-flap{position:absolute;inset:0 0 auto;height:57%;background:linear-gradient(155deg,#f7edda,#e4cea0);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:2;border-top:1px solid #b58a43;transition:transform 1s ease}
+.envelope-seal{position:absolute;z-index:3;left:50%;top:48%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#9c2636,#5b101d);color:#f5dca3;border:2px solid #d9b86d;box-shadow:0 3px 10px #45101955;font-size:25px}
+.envelope-names{position:absolute;inset:auto 0 25px;text-align:center;color:var(--wine);font-size:22px;line-height:1.8}
+.envelope-screen h1{font-size:23px;color:var(--wine);font-weight:500;margin:23px 0 7px}
+.envelope-screen p{font:italic 17px 'Cormorant Garamond';color:#85683f;margin:0 0 20px}
+.open-envelope{background:var(--wine);border:1px solid var(--gold-light);color:#fff4dc;padding:12px 32px;letter-spacing:2px;cursor:pointer;box-shadow:0 5px 16px #50111d30}
+.envelope-screen.opening .envelope-flap{transform:rotateX(180deg)}
+.envelope-screen.opening .envelope-seal{opacity:0;transition:opacity .25s}
+.frame{border:0}
+.frame:before{display:none}
+.kanote{position:absolute;z-index:4;color:var(--gold);font-size:clamp(40px,8vw,66px);line-height:1;opacity:0;filter:drop-shadow(0 2px 2px #b58a4333)}
+.kanote.tl{top:2px;left:3px;transform:translate(-12px,-12px) scale(.65);transform-origin:top left}
+.kanote.tr{top:2px;right:3px;transform:translate(12px,-12px) scale(.65) scaleX(-1);transform-origin:top right}
+.kanote.bl{bottom:2px;left:3px;transform:translate(-12px,12px) scale(.65) scaleY(-1);transform-origin:bottom left}
+.kanote.br{bottom:2px;right:3px;transform:translate(12px,12px) scale(.65) scale(-1);transform-origin:bottom right}
+body.opened .kanote{animation:kanoteReveal 1.15s cubic-bezier(.2,.8,.2,1) forwards}
+body.opened .kanote.tr{animation-delay:.12s}body.opened .kanote.bl{animation-delay:.24s}body.opened .kanote.br{animation-delay:.36s}
+@keyframes kanoteReveal{to{opacity:1;transform:translate(0,0) scale(1)}}
+body.opened .hero,body.opened .section{animation:contentReveal .9s ease both}
+body.opened .section:nth-of-type(2){animation-delay:.15s}
+body.opened .section:nth-of-type(3){animation-delay:.25s}
+@keyframes contentReveal{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-be behavior:auto!important}}
+@media(max-width:600px){.envelope{height:235px}.envelope-names{font-size:18px}}
 </style>
 </head>
 <body>
 <div class="site" id="top">
 <header class="top"><div class="monogram">ခ ♥ အ</div><div class="top-label">OUR WEDDING DAY</div><button class="music" id="musicBtn" aria-label="Music">♫</button></header>
 <div class="frame">
-<span class="corner tl">❧</span><span class="corner tr">❧</span><span class="corner bl">❧</span><span class="corner br">❧</span>
+<span class="kanote tl">❧</span><span class="kanote tr">❧</span><span class="kanote bl">❧</span><span class="kanote br">❧</span>
 <section class="hero">
 <div class="eyebrow">WITH THE BLESSINGS OF OUR PARENTS</div>
 <h1>မင်္ဂလာဧည့်ခံ ဖိတ်ကြားလွှာ</h1>
@@ -73,6 +108,11 @@ button{font:inherit}.site{position:relative;z-index:1;max-width:900px;margin:aut
 <div class="modal" id="modal"><div class="modal-inner"><button class="x" id="closeModal">×</button><h3>မင်္ဂလာဖိတ်ကြားလွှာ</h3><p>ချစ်ခင်လေးစားရပါသော မိဘဆွေမျိုး မိတ်သင်္ဂဟအပေါင်းတို့ရှင့်။<br>ခန့်ထက်အောင် နှင့် အင်ကြင်းမေသူ တို့၏ မင်္ဂလာဧည့်ခံပွဲသို့<br>ကြွရောက်ချီးမြှင့်ပေးပါရန် လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်။<br><br><strong>၂၀၂၇ ခုနှစ်၊ မတ်လ ၃ ရက်<br>နံနက် ၈:၀၀ နာရီမှ<br>ဟုတ်ဝမ်ခမ်းမ၊ တောင်ငူမြို့</strong></p></div></div>
 <audio id="music" loop></audio>
 <script>
+const envelopeScreen=document.getElementById('envelopeScreen');
+document.getElementById('openEnvelope').addEventListener('click',()=>{
+  envelopeScreen.classList.add('opening');
+  setTimeout(()=>{document.body.classList.remove('locked');document.body.classList.add('opened');envelopeScreen.classList.add('dismiss');},850);
+});
 const target=new Date('2027-03-03T08:00:00+06:30').getTime();
 function update(){let t=Math.max(0,target-Date.now());document.getElementById('days').textContent=Math.floor(t/86400000);document.getElementById('hours').textContent=String(Math.floor(t%86400000/3600000)).padStart(2,'0');document.getElementById('minutes').textContent=String(Math.floor(t%3600000/60000)).padStart(2,'0');document.getElementById('seconds').textContent=String(Math.floor(t%60000/1000)).padStart(2,'0')}update();setInterval(update,1000);
 const modal=document.getElementById('modal');document.getElementById('openInvite').onclick=()=>modal.classList.add('open');document.getElementById('closeModal').onclick=()=>modal.classList.remove('open');modal.onclick=e=>{if(e.target===modal)modal.classList.remove('open')};
